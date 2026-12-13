@@ -68,7 +68,7 @@ Distribution is the spec-kit catalog (public repo + GitHub Release zip + a PR to
 docs/            Design docs and ADRs (start here)
 .specify/        spec-kit scaffolding: constitution, templates, scripts, extensions, workflows
 .claude/skills/  speckit-* command skills
-CLAUDE.md        Guidance for Claude Code working in this repo
+AGENTS.md        Guidance for agents working in this repo (CLAUDE.md includes it)
 ```
 
 ## Documentation — read in order

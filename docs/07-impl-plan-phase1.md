@@ -22,7 +22,7 @@ extensions/perf/extension.yml
 > "Integration" = wiring our bundle so commands materialise in the agent. spec-kit's per-agent adapters are **inherited**, not rewritten.
 > **Hard rule:** the scaffold fills BOTH the preset AND the extension immediately — no empty `provides`, no placeholder-only state at any commit.
 
-- `git init` (trunk `main`, per CLAUDE.md release rules).
+- `git init` (trunk `main`).
 - `bundles/spec-kit-performance/bundle.yml` — `provides.presets:[perf]` + `provides.extensions:[perf]`, `requires.speckit_version`, `requires.mcp:[atlassian]`.
 - `presets/perf/preset.yml` — **populated** `provides`: the constitution-template + `speckit.constitution` override (content delivered in WS-B; the preset is never empty — at minimum a working stub that already produces a perf constitution).
 - `extensions/perf/extension.yml` — **populated** `provides.commands:[speckit.perf.order]` (content in WS-C; never an empty command list).
@@ -43,7 +43,7 @@ extensions/perf/extension.yml
 - **Acceptance:** `/speckit.perf.order` runs the gentle Q-loop, optionally pulls wiki context, writes a plain-language `order.md`.
 
 ## WS-D — Discoverability via `specify` (publish path; do early-ish, parallel to B/C)
-> Hard rule: everything through the spec-kit CLI (CLAUDE.md). This WS makes the bundle install/search via `specify`.
+> Hard rule: everything through the spec-kit CLI (constitution, Principle II). This WS makes the bundle install/search via `specify`.
 - Per-component: README + LICENSE (Apache-2.0) + semver + a **GitHub Release** whose archive zip is the `download_url`.
 - Local dev loop: `specify preset add --dev <path>` · `specify preset resolve <tmpl>` · `specify preset info <id>` · `specify extension add --dev <path>`.
 - Catalog submission: PR adding entries (alphabetical by `id`) to spec-kit's `presets/catalog.community.json` + `extensions/catalog.community.json` + rows in `docs/community/*.md`. Verified → appears in `specify ... search`.
