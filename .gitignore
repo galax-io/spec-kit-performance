@@ -39,7 +39,7 @@ specs/*/
 # Dev-install staging dirs (only present when using --dev; not for distribution).
 .specify/extensions/*/.specify-dev/
 
-# --- Scala / sbt (future compiled helper-lib, per CLAUDE.md) ---
+# --- Scala / sbt (future compiled helper-lib) ---
 target/
 project/target/
 project/project/

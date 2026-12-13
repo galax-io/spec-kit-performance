@@ -1,43 +1,4 @@
-<!--
-Sync Impact Report
-- Version change: 1.0.0 -> 1.1.0
-- Bump rationale: MINOR, added Principle VIII (Test-Driven Development and
-  Documentation-Only Comments (NON-NEGOTIABLE)) and verified TDD stack profile
-  (.specify/memory/tdd-profile.md).
-- Sections modified: Core Principles (added VIII).
-- Templates checked: .specify/templates/plan-template.md, spec-template.md, tasks-template.md,
-  checklist-template.md (no edit needed; kit files are owned by spec-kit-galaxio-bootstrap).
-- Follow-up TODOs: none.
-
-Earlier report:
-- Version change: (template) -> 1.0.0
-- Bump rationale: MAJOR, first ratified constitution of this repository (replaces the
-  uncustomized Spec Kit placeholder).
-- Sections: Precedence; Core Principles (I. This file governs the repository, not the
-  shipped methodology; II. Everything through the Specify CLI; III. Generic methodology,
-  pluggable backend; IV. Numeric, traceable acceptance; V. The shared kit is the
-  template's; VI. Published identifiers and formats are contracts; VII. Secrets and data
-  stay out); Distribution and Release; Development Workflow and Quality Gates; Governance.
-- Templates checked: .specify/templates/plan-template.md (Constitution Check reads the
-  principles below; no edit needed), spec-template.md, tasks-template.md,
-  checklist-template.md (no edit needed; they are kit files owned by
-  spec-kit-galaxio-bootstrap and must not be edited here).
-- Follow-up: CLAUDE.md, README.md and docs/README.md still say the constitution is the
-  unratified placeholder; that wording now refers to the shipped perf methodology
-  (Principle I) and should be corrected in a separate docs change.
--->
-
 # spec-kit-performance Constitution
-
-## Precedence
-
-1. The maintainer's direct instruction.
-2. The ecosystem constitution (`galax-io/galaxio-sdlc-backlog`, `.specify/memory/constitution.md`).
-3. This constitution.
-4. `CLAUDE.md` of this repository (the working guide: pipeline, commands, release steps).
-
-This constitution MAY tighten the ecosystem principles and MUST NOT contradict them. Where
-`CLAUDE.md` conflicts with this file, this file wins.
 
 ## Core Principles
 
@@ -63,9 +24,13 @@ adopter.
   `specify init --preset`, `specify workflow run`, `/speckit.*`).
 - The product MUST NOT ship bespoke installers, out-of-band binaries, or manual file copying
   as a supported install path. The only exception is MCP connectors and the agent invoked
-  inside Spec Kit commands (`CLAUDE.md`, "HARD RULE").
+  inside Spec Kit commands.
 - The product MUST ride Spec Kit's documented seams and MUST NOT fork Spec Kit core
   (`docs/adr/0001-perf-testing-sdd-approach.md`, option C).
+- Distribution is the Spec Kit catalog: this public repository, a GitHub Release whose
+  archive is the component's `download_url`, and a PR to the catalog's
+  `catalog.community.json` (`docs/07-impl-plan-phase1.md`, WS-D). It is not Maven Central,
+  which is only for a compiled helper library, if one is ever added.
 
 Rationale: the decided packaging is a bundle (preset + extension) automated by a workflow;
 a side channel would bypass template resolution and catalog discovery.
@@ -125,6 +90,8 @@ Rationale: `catalog-info.yaml` declares `dependsOn: component:default/spec-kit-g
   were not tested together.
 - From their first commit, the preset and the extension MUST be non-empty (populated
   `provides`), never placeholder-only (`docs/07-impl-plan-phase1.md`, WS-A).
+- Version tags `vX.Y.Z` MUST be cut only on `release/*` branches, never on `main`, never on
+  a red pipeline. A published version MUST NOT be reused and its tag MUST NOT be deleted.
 
 Rationale: adopters install through `specify` and their generated specs depend on these
 names and formats; ADR-0001 lists Spec Kit version drift as the main cost of the bundle.
@@ -133,78 +100,54 @@ names and formats; ADR-0001 lists Spec Kit version drift as the main cost of the
 
 - No secret, token or credential MAY be committed (`.gitignore` excludes `.env*`, `*.pem`,
   `*.key`, `secrets.*`).
-- `BACKLOG_READ_TOKEN` MUST be used only in `.github/workflows/linkage.yml`, a workflow of
-  its own that checks out without persisted credentials and installs nothing; no build or
-  third-party code may run in that job.
 - Shipped templates MUST direct adopters to keep raw production data out of tests and to
   take secrets from a vault, never from the repository (`docs/03-prior-art-inspiration.md`,
   idea 8).
 
-Rationale: the backlog is private, and a performance pipeline handles production traffic
-profiles and credentials of the system under test.
+Rationale: a performance pipeline handles production traffic profiles and credentials of the
+system under test.
 
 ### VIII. Test-Driven Development and Documentation-Only Comments (NON-NEGOTIABLE)
 
 Every behavior change is driven by a test that failed first, and code comments serve
 documentation only.
 
-- A test exists and has been observed failing, for the right reason, before the code that
-  makes it pass. The failure output is recorded in `specs/<feature>/tdd/cycle-log.md`.
-- Test tasks are not optional. `tasks.md` places each behavior's test task before its
-  implementation task, and the implementation task is not started until the test is red.
-- Tests are never weakened, skipped, deleted, or filtered out to reach green. When a test
-  and the code disagree, `spec.md` decides which is wrong.
-- Every acceptance criterion in `spec.md` has at least one acceptance test that exercises
-  the real entry point.
-- Refactoring happens only on a green suite, and never changes a test in the same commit
-  as a behavior change.
-- Test strength is verified, not assumed: mutation testing on the changed files where a
-  mutation tool exists, and a deliberate-mutant spot check where it does not.
-- **Documentation-only comments:** comments in code are strictly for documentation (public
-  API docs, docstrings, contract docs); never write comments to explain hacks, workarounds,
-  or unclear code — fix the code or design instead.
+- Every behavior change is driven by a test that failed first, run via the verified commands in `.specify/memory/tdd-profile.md`: a test exists and has been observed failing, for the right reason, before the code that makes it pass; failure output is recorded in `specs/<feature>/tdd/cycle-log.md`.
+- Test tasks are not optional: `tasks.md` places each behavior's test task before its implementation task, and the implementation task is not started until the test is red.
+- Tests are never weakened, skipped, deleted, or filtered out to reach green. When a test and the code disagree, `spec.md` decides which is wrong.
+- Every acceptance criterion in `spec.md` has at least one acceptance test that exercises the real entry point.
+- Refactoring happens only on a green suite while keeping behavior tests intact.
+- Test strength is verified, not assumed: mutation testing on the changed files where a mutation tool exists, and a deliberate-mutant spot check where it does not.
+- Refactoring never changes a test in the same commit as a behavior change.
+- Repository scripts are tested first by hermetic bash suites (`scripts/*_test.sh`,
+  `.githooks/*_test.sh`) that use stubs, no network and no credentials; a script change
+  without a failing-then-passing case is not accepted.
+- Shipped commands and templates, when added, MUST come with an acceptance check that
+  installs them through `specify` into a scratch project (`docs/07-impl-plan-phase1.md`
+  acceptance criteria).
+- Comments MUST be used strictly for documentation (public API docs, docstrings, generated or contract documentation), and say why, not what. They MUST NEVER explain hacks, workarounds, or unclear code — fix the underlying code or design instead.
 
 Rationale: repository scripts and future preset/extension deliverables must be driven by
 verifiable failing tests first, with comments documenting contracts rather than masking
 workarounds.
 
-## Distribution and Release
+### IX. Design Decisions Are Recorded
 
-- Distribution is the Spec Kit catalog: this public repository, a GitHub Release whose
-  archive is the component's `download_url`, and a PR to the catalog's
-  `catalog.community.json` (`CLAUDE.md`; `docs/07-impl-plan-phase1.md`, WS-D). It is not
-  Maven Central; the sbt release rules in `CLAUDE.md` apply only to a compiled helper library,
-  if one is ever added.
-- Version tags `vX.Y.Z` MUST be cut only on `release/*` branches, never on `main`, never on
-  a red pipeline. A published version MUST NOT be reused and its tag MUST NOT be deleted.
-- A release tag MUST pass `scripts/check-linkage.sh --for-tag` (the `.githooks/pre-push`
-  gate): its milestone is ready.
-
-## Development Workflow and Quality Gates
-
-- Every PR carries a milestone of this repository and `Part of galax-io/galaxio-sdlc-backlog#N`;
-  `scripts/check-linkage.sh --pr` (CI job `linkage`) fails it otherwise.
-- Every PR passes `scripts/check-speckit.sh` (CI job `speckit`).
-- Repository scripts are tested first by hermetic bash suites (`scripts/*_test.sh`,
-  `.claude/hooks/*_test.sh`, `.githooks/*_test.sh`) that use stubs, no network and no
-  credentials; a script change without a failing-then-passing case is not accepted.
-- Shipped commands and templates, when added, MUST come with an acceptance check that
-  installs them through `specify` into a scratch project (`docs/07-impl-plan-phase1.md`
-  acceptance criteria).
 - Design decisions that are costly to reverse are recorded as ADRs in `docs/adr/`; design
   documents are indexed in `docs/README.md` and the reading order of `README.md`.
-- A plan's Constitution Check answers each principle above with yes or no; a "no" is listed
-  under Complexity Tracking with its justification.
+
+Rationale: the repository is design before code; a decision that is not written down is
+argued again and lost.
 
 ## Governance
 
-- Amendments are made by pull request to this repository, with the maintainer's explicit
-  approval and an updated Sync Impact Report at the top of this file.
-- The version follows semver: MAJOR removes or redefines a principle, MINOR adds a principle
-  or section or materially expands one, PATCH clarifies wording.
+- This constitution supersedes every other practice document in the repository; `AGENTS.md`
+  MUST agree with it, and where the two conflict this document wins.
+- It is changed by a pull request that the maintainer merges.
+- Versioning: MAJOR — a principle is removed or redefined incompatibly; MINOR — a principle is
+  added or materially expanded; PATCH — wording with no change of meaning.
+- A plan's Constitution Check names only the principles the change touches.
 - A complexity exception to a principle MUST name an owner and a removal date, and is
   recorded in the plan's Complexity Tracking.
-- Reviews of specs and plans that affect this repository check them against this file and
-  the ecosystem constitution.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-06
+**Version**: 2.0.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-13
