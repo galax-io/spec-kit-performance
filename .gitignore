@@ -70,6 +70,7 @@ venv/
 *.pem
 *.key
 secrets.*
+!.github/workflows/secrets.yml
 
 # Spec Kit: Python caches and the CLI state, which the kit does not ship (scripts/check-speckit.sh)
 .specify/extensions/.registry
