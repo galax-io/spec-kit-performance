@@ -125,7 +125,7 @@ documentation only.
 - Shipped commands and templates, when added, MUST come with an acceptance check that
   installs them through `specify` into a scratch project (`docs/07-impl-plan-phase1.md`
   acceptance criteria).
-- Comments MUST be used strictly for documentation (public API docs, docstrings, generated or contract documentation), and say why, not what. They MUST NEVER explain hacks, workarounds, or unclear code — fix the underlying code or design instead.
+- **Documentation-only comments:** Code comments MUST be used strictly for documentation attached to packages or declarations (public API docs, docstrings, generated or contract documentation) and mandatory tool directives (`// Deprecated:`, `//nolint:` with reason, `//go:`, `# shellcheck disable=`, action SHA version pins, or compiler-warning suppressions). Explanatory comments inside function, method, or test bodies — whether explaining what or why, or excusing hacks, workarounds, or unclear code — are FORBIDDEN: fix the underlying code or design so it is self-explanatory. Where code you change holds such a comment, remove it and rework the code it excuses.
 
 Rationale: repository scripts and future preset/extension deliverables must be driven by
 verifiable failing tests first, with comments documenting contracts rather than masking
@@ -150,4 +150,4 @@ argued again and lost.
 - A complexity exception to a principle MUST name an owner and a removal date, and is
   recorded in the plan's Complexity Tracking.
 
-**Version**: 2.0.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-13
+**Version**: 2.1.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-25
