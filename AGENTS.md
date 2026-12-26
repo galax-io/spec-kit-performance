@@ -12,15 +12,6 @@ The principles of this repository are in `.specify/memory/constitution.md`.
 
 Research and design, no product code yet: Markdown design documents and ADRs; bash scripts with hermetic test suites. The product is to be a Spec Kit bundle (preset and extension) with a workflow. No dependency manifest and no build.
 
-## Commands
-
-```bash
-# hooks         scripts/install-hooks.sh once per clone (brew install lefthook shfmt); the hook runs lefthook.yml, CI checks the same
-# test          rc=0; for t in scripts/*_test.sh .githooks/*_test.sh; do bash "$t" || rc=1; done; [ "$rc" = 0 ]
-```
-
-A change is done when the tests above pass and the jobs of `lefthook.yml`, the formatters and linters, find nothing; run them by hand where the hook does not run. The `# release-check` lines are what the release checks besides: run one when the change touches what it checks.
-
 ## Structure
 
 `docs/` -> the design, indexed in `docs/README.md`: `01` how spec-kit works (call graph, presets, extensions, bundles, workflows), `02` SDD frameworks and artifacts, `03` load-testing methodology patterns (inspiration only), `04` the proposed design (4 phases, 2 actors), `06` stack and harness decision, `07` the phase-1 implementation plan; `docs/adr/0001-perf-testing-sdd-approach.md` -> the packaging decision (a bundle); `scripts/` -> the checks of the rules files and of the Spec Kit kit, the hook installer; `.githooks/` -> the hooks and the worktree hook's test; `catalog-info.yaml` -> catalog entry and relations.
@@ -40,12 +31,12 @@ The methodology's content (test taxonomy, workload model, profile from logs, NFR
 
 ## Test Model
 
-The test rules are the constitution's Principle VIII; this is how each layer runs.
+The test rules are the constitution's Principle VIII; this is what each layer covers.
 
-| Layer | What it covers | Run |
-|---|---|---|
-| script | hermetic bash suites of `scripts/` and `.githooks/`: temporary git repositories, no network | the `# test` line |
-| acceptance | shipped commands and templates installed through `specify` into a scratch project | none yet: nothing is shipped |
+| Layer | What it covers |
+|---|---|
+| script | hermetic bash suites of `scripts/` and `.githooks/`: temporary git repositories, no network |
+| acceptance | shipped commands and templates installed through `specify` into a scratch project; none yet, nothing is shipped |
 
 ## Boundaries
 

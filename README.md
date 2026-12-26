@@ -83,6 +83,14 @@ AGENTS.md        Guidance for agents working in this repo (CLAUDE.md includes it
 
 Full index: [`docs/README.md`](docs/README.md).
 
+## Development
+
+```bash
+rc=0; for t in scripts/*_test.sh .githooks/*_test.sh; do bash "$t" || rc=1; done; [ "$rc" = 0 ]   # the shell suites
+```
+
+Turn the hooks on once per clone: `brew install lefthook shfmt`, then `scripts/install-hooks.sh`. The commit hook runs the jobs of `lefthook.yml`, and CI checks the same.
+
 ## License
 
 [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
